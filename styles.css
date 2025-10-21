@@ -1,0 +1,79 @@
+body {
+    /* Đặt màu nền dịu dàng */
+    background-color: #f7e6f8; /* Màu hồng tím nhạt */
+    
+    /* Căn giữa toàn bộ nội dung trên trang */
+    display: flex;
+    justify-content: center; /* Căn giữa theo chiều ngang */
+    align-items: center; /* Căn giữa theo chiều dọc */
+    height: 100vh; /* Chiếm toàn bộ chiều cao màn hình */
+    margin: 0;
+    
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.container {
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.9); /* Nền trắng hơi trong suốt */
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    max-width: 800px; 
+    width: 90%;
+    
+    /* ************** BỐ CỤC ẢNH VÀ CHỮ ************** */
+    display: flex; /* Kích hoạt Flexbox */
+    gap: 30px; /* Khoảng cách giữa ảnh và chữ */
+    align-items: center; /* Căn giữa các mục (ảnh và chữ) theo chiều dọc */
+    text-align: left; /* Chữ căn trái */
+}
+
+.flower-image {
+    width: 45%; /* Ảnh chiếm 45% chiều rộng của container */
+    max-width: 300px; /* Giới hạn kích thước tối đa */
+    height: auto;
+    display: block;
+    margin: 0; /* Bỏ margin auto cũ */
+    
+    /* Hiệu ứng nhún nhảy nhẹ nhàng */
+    animation: bounce 2s infinite; 
+    border-radius: 5px; /* Bo góc nhẹ cho ảnh */
+}
+
+.message-content {
+    width: 55%; /* Chữ chiếm 55% còn lại */
+}
+
+.message {
+    font-size: 1.2em;
+    color: #8a2be2; /* Màu tím lãng mạn */
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* Hiệu ứng hoa nhún nhảy */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-15px);
+    }
+    60% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Responsive - Cân bằng lại bố cục khi xem trên điện thoại */
+@media (max-width: 600px) {
+    .container {
+        flex-direction: column; /* Đổi bố cục thành xếp chồng (ảnh trên, chữ dưới) */
+        gap: 15px;
+        text-align: center;
+    }
+
+    .flower-image, .message-content {
+        width: 100%; /* Cho ảnh và chữ chiếm toàn bộ chiều rộng */
+        max-width: none;
+    }
+}
